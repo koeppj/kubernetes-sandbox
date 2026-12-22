@@ -1,17 +1,44 @@
+# Community Loki chart (grafana-community/loki), single-binary, filesystem storage.
+# The pre-created loki-pv-claim is mounted at /loki-data with subPath "loki" so the
+# existing chunks/index/WAL written by the old loki-stack release stay in place
+# (the chart already mounts an emptyDir at /var/loki, so that path is not reused).
 deploymentMode: SingleBinary
 
 loki:
   auth_enabled: false
   commonConfig:
-    replication_factor: 1          
-  server:
-    http_listen_port: 3100
+    path_prefix: /loki-data
+    replication_factor: 1
+  storage:
+    type: filesystem
+    filesystem:
+      chunks_directory: /loki-data/chunks
+      rules_directory: /loki-data/rules
   analytics:
     reporting_enabled: false
+  # fsGroup matches the NFS export's existing group (65534) so the kubelet does not try to
+  # recursively chown ~150k chunk files (that fails on NFS and blocks pod start).
+  podSecurityContext:
+    fsGroup: 65534
+    fsGroupChangePolicy: OnRootMismatch
+    runAsGroup: 10001
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
 
+  # Old period: boltdb-shipper/v11 (Loki 2.x data, retained). New period: tsdb/v13,
+  # starting at a future date. Never edit or remove an entry once it has data.
   schemaConfig:
     configs:
-      - from: "2024-01-01"
+      - from: "2020-10-24"
+        store: boltdb-shipper
+        object_store: filesystem
+        schema: v11
+        index:
+          prefix: index_
+          period: 24h
+      - from: "2026-11-23"
         store: tsdb
         object_store: filesystem
         schema: v13
@@ -20,16 +47,64 @@ loki:
           period: 24h
 
   storage_config:
-    filesystem:
-      directory: /var/loki           
+    boltdb_shipper:
+      active_index_directory: /loki-data/boltdb-shipper-active
+      cache_location: /loki-data/boltdb-shipper-cache
+      cache_ttl: 24h
+    tsdb_shipper:
+      active_index_directory: /loki-data/tsdb-index
+      cache_location: /loki-data/tsdb-cache
 
-  persistence:
-    enabled: true
-    existingClaim: loki-pv-claim
+  ingester:
+    wal:
+      dir: /loki-data/wal
 
   compactor:
-    working_directory: /var/loki/compactor
-    delete_request_cancel_period: 24h
+    working_directory: /loki-data/boltdb-shipper-compactor
+    # Delete all logs older than limits_config.retention_period (1 year).
+    retention_enabled: true
+    delete_request_store: filesystem
+    retention_delete_delay: 2h
 
   limits_config:
-    retention_period: 672h           
+    retention_period: 8760h
+    # Structured metadata needs schema v13 for all periods; v11 is still active.
+    allow_structured_metadata: false
+
+singleBinary:
+  replicas: 1
+  persistence:
+    enabled: false
+  extraVolumes:
+    - name: loki-data
+      persistentVolumeClaim:
+        claimName: loki-pv-claim
+  extraVolumeMounts:
+    - name: loki-data
+      mountPath: /loki-data
+      subPath: loki
+  podDisruptionBudget:
+    enabled: false
+  # Single node PVC (RWO); no anti-affinity needed for one replica.
+  affinity: {}
+
+backend:
+  replicas: 0
+read:
+  replicas: 0
+write:
+  replicas: 0
+
+gateway:
+  enabled: false
+lokiCanary:
+  enabled: false
+test:
+  enabled: false
+chunksCache:
+  enabled: false
+resultsCache:
+  enabled: false
+sidecar:
+  rules:
+    enabled: false

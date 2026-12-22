@@ -1,6 +1,6 @@
 # n8n on MicroK8s
 
-The production deployment runs n8n 2.37.10 against PostgreSQL 17.11. Both
+The production deployment runs n8n 2.48.7 against PostgreSQL 17.11. Both
 images are pinned by tag and digest. Use `scripts/deploy-n8n.sh` for normal
 idempotent deployments.
 

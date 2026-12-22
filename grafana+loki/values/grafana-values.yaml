@@ -1,6 +1,11 @@
 adminPassword: "Fdv$#g8EE*&"            # change
 service:
   type: ClusterIP
+# SQLite database lives on the single RWO PVC; never run two pods at once.
+deploymentStrategy:
+  type: Recreate
+testFramework:
+  enabled: false
 persistence:
   enabled: true
   existingClaim: grafana-pv-claim

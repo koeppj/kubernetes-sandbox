@@ -2,7 +2,11 @@
 
 Reviewed 2026-11-21. This is a demo and development deployment.
 
-## Current versions and targets
+## Execution status
+
+Executed 2026-11-21 via `scripts/deploy.sh`: Grafana chart 14.5.0 (Grafana 13.3.1, `grafana-community/grafana`), Loki chart 21.4.3 (Loki 3.7.10, `grafana-community/loki`, replacing the `loki-stack` release), Alloy chart 1.16.0 (replacing Promtail). Existing logs were retained: the old `boltdb-shipper`/v11 schema entry is kept and a `tsdb`/v13 entry starts 2026-11-23; structured metadata stays disabled until v11 ages out. Retention was later set to 1 year (8760h) for all logs. Box collector compatibility testing was skipped by request. The Loki index backup was deleted after verification; a Grafana DB copy remains at `grafana-pv-claim:/grafana.db.pre-13-20261121`. The Loki PVC is mounted at `/loki-data` with `subPath: loki`.
+
+## Current versions and targets (before upgrade)
 
 - Grafana runs **12.1.1**, installed with chart **9.4.5**. The 12.1 line is [out of support](https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/). The community chart **14.5.0** packages Grafana **13.3.1**; review [Grafana 13 upgrade changes](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v13/whats-new-in-v13-3/).
 - The `loki-stack` chart is **2.10.2**, but the live Loki image is **2.6.1**, despite Helm reporting app version 2.9.3. The chart is [deprecated](https://github.com/grafana/helm-charts/blob/main/charts/loki-stack/Chart.yaml). Loki **3.7.10** and community Loki chart **21.4.3** were available during review.
