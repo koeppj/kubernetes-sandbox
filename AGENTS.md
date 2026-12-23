@@ -201,6 +201,10 @@ Common validation is manual and script-driven:
 
 There is no strong automated test harness in this repo. Prefer concrete deploy-path validation over hypothetical refactors.
 
+## Documentation Maintenance
+
+After changing a deployed stack or the cluster version, refresh the docs with the project skill in `.claude/skills/update-stack-docs/SKILL.md`.
+
 ## Command Line Notes
 
 - As this is s microk8s environement, to run `kubectl` run `microk8s kubectl`

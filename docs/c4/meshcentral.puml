@@ -10,7 +10,7 @@ System_Boundary(cluster, "MicroK8s Cluster") {
   Container_Boundary(ns, "namespace: meshcentral") {
     Container(routeHttps, "meshcentral-route", "HTTPRoute", "HTTPS route attached to johnkoepp-com-gateway.")
     Container(routeRedirect, "meshcentral-redirect", "HTTPRoute", "HTTP to HTTPS redirect and Route53 discovery labels.")
-    Container(meshcentral, "meshcentral", "Deployment: ghcr.io/ylianst/meshcentral:latest-slim", "MeshCentral server using file-based config.")
+    Container(meshcentral, "meshcentral", "Deployment: ghcr.io/ylianst/meshcentral:1.3.1-slim", "MeshCentral server using file-based config.")
     ContainerDb(configSecret, "meshcentral-config", "Secret from config.json", "MeshCentral runtime configuration.")
     ContainerDb(dataPvc, "meshcentral-data", "PVC: kube-nfs", "MeshCentral persistent data.")
   }

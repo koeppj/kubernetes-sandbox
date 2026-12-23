@@ -1,5 +1,7 @@
 # n8n upgrade plan
 
+> **Status:** the live deployment runs n8n 2.48.7 (checked 2026-12-23). The text below is the pre-upgrade plan; this note does not confirm that each of its tests was run.
+
 Reviewed 2026-11-21. This is a demo and development deployment.
 
 ## Target

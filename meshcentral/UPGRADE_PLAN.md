@@ -1,5 +1,7 @@
 # MeshCentral upgrade plan
 
+> **Status:** the live deployment runs MeshCentral 1.3.1-slim (checked 2026-12-23). The text below is the pre-upgrade plan; this note does not confirm that each of its tests was run.
+
 Reviewed 2026-11-21. This is a demo and development deployment.
 
 ## Target and priority

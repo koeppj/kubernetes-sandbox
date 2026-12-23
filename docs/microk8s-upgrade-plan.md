@@ -1,5 +1,7 @@
 # Sandbox upgrade to MicroK8s 1.37.4
 
+> **Status:** executed 2026-12-22; all four nodes reached 1.37.4. Kept as a record; see the [component inventory](./component_inventory.md) for current versions.
+
 **One operator, one maintenance session, brief outages expected.** Save work and
 pause demos. The [November review](update_compatability_review.md) identified
 risks worth monitoring during the upgrade. The host’s `snap info microk8s` shows

@@ -24,19 +24,23 @@ shutdown/restore needs Bash 4+ and the saved replica-state file for restoration.
 - [x] Update for using k8s_gateway
 
 
+## Documentation
+
+See [docs/](docs/README.md) for the architecture overview, live component inventory, and dependencies. The `update-stack-docs` project skill (`/update-stack-docs`) refreshes them from the cluster.
+
 ## Items Included
 
-- [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) plug-in for multiple network support (for stuff like macvlans).
-- The [Envory](https://gateway.envoyproxy.io/) used to provide [Gateway API Support](https://kubernetes.io/docs/concepts/services-networking/gateway/).
+- [Multus](https://github.com/k8snetworkplumbingwg/multus-cni) plug-in for multiple network support (for stuff like macvlans); currently disabled.
+- [Envoy Gateway](https://gateway.envoyproxy.io/) used to provide [Gateway API Support](https://kubernetes.io/docs/concepts/services-networking/gateway/).
 - AWS Secrets
 - AWS ECR Token Refesh Job Setup to support pulling images from an [AWS Elastic Container Registry](https://aws.amazon.com/ecr/)
 - TLS Certificate Generation using [cert-manager](https://microk8s.io/docs/addon-cert-manager) and [Let's Encrypt](https://letsencrypt.org/)
 - Automatic creaation of [AWS Route53](https://aws.amazon.com/route53/) A Records base on [Certificate](https://cert-manager.io/v1.8-docs/reference/api-docs/#cert-manager.io/v1.Certificate) resoures.
 - NFS based [StorageClass](https://kubernetes.io/docs/concepts/storage/storage-classes/) 
-- [SpinKube](https://www.spinkube.dev/) for WebAssembly runtime support.
+- [SpinKube](https://www.spinkube.dev/) for WebAssembly runtime support (KWasm is installed; the Spin operator is not deployed).
 - [k8s_gateway](https://github.com/k8s-gateway/k8s_gateway) for providing DNS Service for externally exposed [Gateway](https://gateway-api.sigs.k8s.io/) routes.
 - [n8n Community Edition](https://docs.n8n.io/) as an optional install.
-- [Grafana+Loki])(https://grafana.com/docs/loki/latest/) as an optional install.
+- [Grafana+Loki](https://grafana.com/docs/loki/latest/) as an optional install.
 
 ## Notes on use
 
@@ -106,7 +110,7 @@ this maintenance procedure updated if the new workload pattern is not detected.
 
 Two general purpose HTTP/s gateways creeated.
 - johnkoepp-com-gateway - For use with public facing services.
-- k8s-koeppster-lan-gateway - For use with lan faceing servies.
+- koeppster-lan-gateway - For use with lan faceing servies.
 
 ## Assumptions and Requirements
 

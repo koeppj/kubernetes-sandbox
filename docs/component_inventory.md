@@ -1,20 +1,21 @@
 # Component inventory
 
-Live snapshot: **2026-11-07 UTC**, read from `microk8s kubectl` and `microk8s helm3` on the four-node cluster. This is an observed-state baseline for update impact assessments; rerun the commands below before changing versions. Desired state in manifests can differ from live state. No credentials or Secret values are included.
+Live snapshot: **2026-12-23 UTC**, read from `microk8s kubectl` and `microk8s helm3` on the four-node cluster. This is an observed-state baseline for update impact assessments; rerun the commands below before changing versions. Desired state in manifests can differ from live state. No credentials or Secret values are included.
 
 ## Platform and Helm releases
 
 | Component | Namespace | Installed chart / version | App version | Revision | Update owner |
 | --- | --- | --- | --- | ---: | --- |
-| `cert-manager` | `cert-manager` | `cert-manager-v1.17.1` | `v1.17.1` | 1 | `MicroK8s cert-manager addon` |
-| `eg` | `envoy-gateway-system` | `gateway-helm-v1.5.0` | `v1.5.0` | 1 | `infrastruture/create-infrastructure.sh` |
-| `grafana` | `grafana` | `grafana-9.4.5` | `12.1.1` | 2 | `grafana+loki/scripts/deploy.sh` |
-| `loki` | `grafana` | `loki-stack-2.10.2` | `v2.9.3` | 8 | `grafana+loki/scripts/deploy.sh` |
+| `cert-manager` | `cert-manager` | `cert-manager-v1.22.0` | `v1.22.0` | 6 | `MicroK8s cert-manager addon` |
+| `eg` | `envoy-gateway-system` | `gateway-helm-1.10.1` | `v1.10.1` | 6 | `infrastruture/create-infrastructure.sh` |
+| `grafana` | `grafana` | `grafana-14.5.0` | `13.3.1` | 4 | `grafana+loki/scripts/deploy.sh` |
+| `alloy` | `grafana` | `alloy-1.16.0` | `v1.22.0` | 2 | `grafana+loki/scripts/deploy.sh` |
+| `loki` | `grafana` | `loki-21.4.3` | `3.7.10` | 3 | `grafana+loki/scripts/deploy.sh` |
 | `exdns` | `infrastructure` | `k8s-gateway-3.2.7` | `1.6.0` | 1 | `infrastruture/create-infrastructure.sh` |
 | `csi-driver-nfs` | `kube-system` | `csi-driver-nfs-4.11.0` | `4.11.0` | 1 | `infrastruture/create-infrastructure.sh` |
 | `kwasm-operator` | `kwasm-system` | `kwasm-operator-0.2.2` | `0.2.2` | 1 | `MicroK8s kwasm addon` |
 
-MicroK8s and all four kubelets report **v1.33.13**. The current nodes are `ubuntu-master2`, `ubuntu-mini`, `ubuntu-slave1`, and `ubuntu-slave2`. Enabled addons: `kwasm`, `cert-manager`, `community`, `dns`, `ha-cluster`, `helm`, `helm3`, `hostpath-storage`/`storage`, `metallb`, `metrics-server`, `rbac`, and `registry`. The `multus` and `ingress` addons are disabled. Gateway API is implemented by Envoy Gateway; `eg` is the GatewayClass.
+MicroK8s and all four kubelets report **v1.37.4** (channel `1.37/stable`, revision 9767, containerd 2.4.3, snap auto-refresh held). The current nodes are `ubuntu-master2`, `ubuntu-mini`, `ubuntu-slave1`, and `ubuntu-slave2`. Enabled addons: `kwasm`, `cert-manager`, `community`, `dns`, `ha-cluster`, `helm`, `helm3`, `hostpath-storage`/`storage`, `metallb`, `metrics-server`, `rbac`, and `registry`. The `multus` and `ingress` addons are disabled. Gateway API is implemented by Envoy Gateway; `eg` is the GatewayClass.
 
 ## Live workload controllers
 
@@ -25,23 +26,23 @@ Every currently present Deployment, StatefulSet, DaemonSet, and CronJob is liste
 | `afrba` | Deployment `afrba-demo` | 1 / 1 | `afrba-demo: ECR/rrdemo-custom:latest` | `External to this repository` |
 | `afrba` | Deployment `rrembed` | 1 / 1 | `rrembed: ECR/rrdemo-embed:latest` | `External to this repository` |
 | `box` | Deployment `box-redaction` | 1 / 1 | `box-redaction: ECR/boxredact:latest` | `box/scripts/deploy-redact.sh` |
-| `cert-manager` | Deployment `cert-manager` | 1 / 1 | `cert-manager-controller: quay.io/jetstack/cert-manager-controller:v1.17.1` | `MicroK8s cert-manager addon / Helm cert-manager` |
-| `cert-manager` | Deployment `cert-manager-cainjector` | 1 / 1 | `cert-manager-cainjector: quay.io/jetstack/cert-manager-cainjector:v1.17.1` | `MicroK8s cert-manager addon / Helm cert-manager` |
-| `cert-manager` | Deployment `cert-manager-webhook` | 1 / 1 | `cert-manager-webhook: quay.io/jetstack/cert-manager-webhook:v1.17.1` | `MicroK8s cert-manager addon / Helm cert-manager` |
+| `cert-manager` | Deployment `cert-manager` | 1 / 1 | `cert-manager-controller: quay.io/jetstack/cert-manager-controller:v1.22.0` | `MicroK8s cert-manager addon / Helm cert-manager` |
+| `cert-manager` | Deployment `cert-manager-cainjector` | 1 / 1 | `cert-manager-cainjector: quay.io/jetstack/cert-manager-cainjector:v1.22.0` | `MicroK8s cert-manager addon / Helm cert-manager` |
+| `cert-manager` | Deployment `cert-manager-webhook` | 1 / 1 | `cert-manager-webhook: quay.io/jetstack/cert-manager-webhook:v1.22.0` | `MicroK8s cert-manager addon / Helm cert-manager` |
 | `container-registry` | Deployment `registry` | 1 / 1 | `registry: registry:2.8.3` | `MicroK8s registry addon` |
 | `default` | Deployment `httpbin` | 1 / 1 | `httpbin: kennethreitz/httpbin:latest` | `test/ (manual examples)` |
 | `default` | Deployment `observer` | 1 / 1 | `observer: gcr.io/k8s-staging-gateway-api/echo-basic:v20231214-v1.0.0-140-gf544a46e` | `test/ (manual examples)` |
-| `envoy-gateway-system` | Deployment `envoy-gateway` | 1 / 1 | `envoy-gateway: docker.io/envoyproxy/gateway:v1.5.0` | `Helm eg / infrastruture/create-infrastructure.sh` |
-| `envoy-gateway-system` | Deployment `envoy-infrastructure-johnkoepp-com-gateway-e68ea736` | 1 / 1 | `envoy: docker.io/envoyproxy/envoy:distroless-v1.35.0`<br>`shutdown-manager: docker.io/envoyproxy/gateway:v1.5.0` | `Envoy Gateway generates this proxy from the shared Gateway` |
-| `envoy-gateway-system` | Deployment `envoy-infrastructure-koeppster-lan-gateway-29aa4d45` | 1 / 1 | `envoy: docker.io/envoyproxy/envoy:distroless-v1.35.0`<br>`shutdown-manager: docker.io/envoyproxy/gateway:v1.5.0` | `Envoy Gateway generates this proxy from the shared Gateway` |
-| `grafana` | DaemonSet `loki-promtail` | 4 / 4 | `promtail: docker.io/grafana/promtail:2.9.3` | `grafana+loki/scripts/deploy.sh` |
+| `envoy-gateway-system` | Deployment `envoy-gateway` | 1 / 1 | `envoy-gateway: docker.io/envoyproxy/gateway:v1.10.1` | `Helm eg / infrastruture/create-infrastructure.sh` |
+| `envoy-gateway-system` | Deployment `envoy-infrastructure-johnkoepp-com-gateway-e68ea736` | 1 / 1 | `envoy: docker.io/envoyproxy/envoy:distroless-v1.40.2`<br>`shutdown-manager: docker.io/envoyproxy/gateway:v1.10.1` | `Envoy Gateway generates this proxy from the shared Gateway` |
+| `envoy-gateway-system` | Deployment `envoy-infrastructure-koeppster-lan-gateway-29aa4d45` | 1 / 1 | `envoy: docker.io/envoyproxy/envoy:distroless-v1.40.2`<br>`shutdown-manager: docker.io/envoyproxy/gateway:v1.10.1` | `Envoy Gateway generates this proxy from the shared Gateway` |
+| `grafana` | DaemonSet `alloy` | 4 / 4 | `alloy: docker.io/grafana/alloy:v1.22.0`<br>`config-reloader: quay.io/prometheus-operator/prometheus-config-reloader:v0.94.2` | `grafana+loki/scripts/deploy.sh` |
 | `grafana` | Deployment `box-event-collector` | 1 / 1 | `collector: ECR/boxevents:1.1` | `grafana+loki/scripts/deploy.sh` |
-| `grafana` | Deployment `grafana` | 1 / 1 | `grafana: docker.io/grafana/grafana:12.1.1` | `grafana+loki/scripts/deploy.sh` |
-| `grafana` | StatefulSet `loki` | 1 / 1 | `loki: grafana/loki:2.6.1` | `grafana+loki/scripts/deploy.sh` |
-| `infrastructure` | CronJob `aws-ecr-secret-update` | schedule `* */8 * * *` | `aws-ecr-secret-update: awsecr:1.0.0` | `infrastruture/create-infrastructure.sh` |
+| `grafana` | Deployment `grafana` | 1 / 1 | `grafana: docker.io/grafana/grafana:13.3.1-distroless` | `grafana+loki/scripts/deploy.sh` |
+| `grafana` | StatefulSet `loki` | 1 / 1 | `loki: docker.io/grafana/loki:3.7.10` | `grafana+loki/scripts/deploy.sh` |
+| `infrastructure` | CronJob `aws-ecr-secret-update` | schedule `0 */4 * * *` | `aws-ecr-secret-update: awsecr:1.0.0` | `infrastruture/create-infrastructure.sh` |
 | `infrastructure` | Deployment `awsdns` | 1 / 1 | `awsdns: awsdns:1.0.0` | `infrastruture/create-infrastructure.sh` |
 | `infrastructure` | Deployment `exdns-k8s-gateway` | 1 / 1 | `k8s-gateway: ghcr.io/k8s-gateway/k8s_gateway:1.6.0` | `infrastruture/create-infrastructure.sh` |
-| `keycloak` | Deployment `keycloak` | 1 / 1 | `wait-for-postgres: alpine/psql`<br>`keycloak: quay.io/keycloak/keycloak:26.7.3` | `keyclock/scripts/deploy.sh` |
+| `keycloak` | Deployment `keycloak` | 1 / 1 | `wait-for-postgres: alpine/psql`<br>`keycloak: quay.io/keycloak/keycloak:26.8.2` | `keyclock/scripts/deploy.sh` |
 | `keycloak` | StatefulSet `postgres-keycloak` | 1 / 1 | `postgres-keycloak: postgres:18.1` | `keyclock/scripts/deploy.sh` |
 | `kube-system` | DaemonSet `calico-node` | 4 / 4 | `upgrade-ipam: docker.io/calico/cni:v3.29.3`<br>`install-cni: docker.io/calico/cni:v3.29.3`<br>`calico-node: docker.io/calico/node:v3.29.3` | `MicroK8s cluster networking` |
 | `kube-system` | DaemonSet `csi-nfs-node` | 4 / 4 | `liveness-probe: registry.k8s.io/sig-storage/livenessprobe:v2.15.0`<br>`node-driver-registrar: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0`<br>`nfs: registry.k8s.io/sig-storage/nfsplugin:v4.11.0` | `Helm csi-driver-nfs / infrastruture/create-infrastructure.sh` |
@@ -51,18 +52,18 @@ Every currently present Deployment, StatefulSet, DaemonSet, and CronJob is liste
 | `kube-system` | Deployment `hostpath-provisioner` | 1 / 1 | `hostpath-provisioner: cdkbot/hostpath-provisioner:1.5.0` | `MicroK8s hostpath-storage addon` |
 | `kube-system` | Deployment `metrics-server` | 1 / 1 | `metrics-server: registry.k8s.io/metrics-server/metrics-server:v0.7.2` | `MicroK8s metrics-server addon` |
 | `kwasm-system` | Deployment `kwasm-operator` | 1 / 1 | `kwasm-operator: ghcr.io/kwasm/kwasm-operator:kwasm-operator-0.2.2` | `MicroK8s kwasm addon / Helm kwasm-operator` |
-| `meshcentral` | Deployment `meshcentral` | 1 / 1 | `meshcentral: ghcr.io/ylianst/meshcentral:latest-slim` | `meshcentral/scripts/deploy.sh` |
+| `meshcentral` | Deployment `meshcentral` | 1 / 1 | `meshcentral: ghcr.io/ylianst/meshcentral:1.3.1-slim` | `meshcentral/scripts/deploy.sh` |
 | `metallb-system` | DaemonSet `speaker` | 4 / 4 | `speaker: quay.io/metallb/speaker:v0.14.9` | `MicroK8s metallb addon` |
 | `metallb-system` | Deployment `controller` | 1 / 1 | `controller: quay.io/metallb/controller:v0.14.9` | `MicroK8s metallb addon` |
 | `n8n` | Deployment `box-mcp-server` | 1 / 1 | `box-mcp-server: ECR/mcp-server-box@sha256:53ca80058fe7a255753a31e8dd754115c6c5d9465f1f24bdab386ed0a0eba6d1` | `n8n/scripts/deploy-n8n.sh` |
-| `n8n` | Deployment `n8n` | 1 / 1 | `n8n: n8nio/n8n:2.37.10@sha256:307d6065be25619aa24cfc63a7c2f04ca56d084a08c05c8e9f189a89f353b1ec` | `n8n/scripts/deploy-n8n.sh` |
+| `n8n` | Deployment `n8n` | 1 / 1 | `n8n: n8nio/n8n:2.48.7@sha256:fabce3e9678a07d2dde83bd8f5124017f3ec457d0a3fc6b63bb4cec465d63861` | `n8n/scripts/deploy-n8n.sh` |
 | `n8n` | StatefulSet `postgres-n8n` | 0 / 0 | `postgres-n8n: postgres:14` | `Retained PostgreSQL 14 migration rollback; no longer applied by current deploy script` |
 | `n8n` | StatefulSet `postgres-n8n-v17` | 1 / 1 | `postgres-n8n: postgres:17.11-bookworm@sha256:051f7b7b3abdd564d5d1bd1e8c4b9c1b6e77087d1dd22020ede611c096a272e0` | `n8n/scripts/deploy-n8n.sh` |
 | `ntfy` | StatefulSet `ntfy` | 1 / 1 | `ntfy: binwiederhier/ntfy:v2.36.0` | `ntfy/scripts/deploy.sh` |
 
-The `postgres-n8n` PostgreSQL 14 StatefulSet is retained at **0 replicas** with its old `kube-postgres` PVC. The active n8n database is `postgres-n8n-v17` (PostgreSQL 17.11); `n8n` connects to its Service. Three completed n8n migration backup/restore Jobs remain in the API; they are historical Jobs, not continuously scheduled workloads. The Loki chart reports app version `v2.9.3`, while the live Loki container declares `grafana/loki:2.6.1`; compare both chart and image when assessing a Loki update. The Keycloak init image `alpine/psql` has no declared tag and resolves to `latest`.
+The `postgres-n8n` PostgreSQL 14 StatefulSet is retained at **0 replicas** with its old `kube-postgres` PVC. The active n8n database is `postgres-n8n-v17` (PostgreSQL 17.11); `n8n` connects to its Service. Three completed n8n migration backup/restore Jobs remain in the API; they are historical Jobs, not continuously scheduled workloads. The Keycloak init image `alpine/psql` has no declared tag and resolves to `latest`.
 
-Mutable image tags (`latest` and `latest-slim`) are not reliable version identifiers. At snapshot time, the running pod image digests were:
+Mutable image tags (`latest`) are not reliable version identifiers. At snapshot time, the running pod image digests were:
 
 | Workload | Running image digest |
 | --- | --- |
@@ -70,14 +71,13 @@ Mutable image tags (`latest` and `latest-slim`) are not reliable version identif
 | `afrba/rrembed` | `sha256:1474e269e9103311be357bfc922084e04c9843b25d3af88879cb835fb62f6490` |
 | `box/box-redaction` | `sha256:2bc02ea74530a0253cdf591fbda1cb3015f009fa8ab6020a02ee94b3b9edd86e` |
 | `default/httpbin` | `sha256:599fe5e5073102dbb0ee3dbb65f049dab44fa9fc251f6835c9990f8fb196a72b` |
-| `meshcentral/meshcentral` | `sha256:f2250e9911480e02f861b7456dcbfaa45baeccfac9fd083d7907129dbc4f56be` |
-| `keycloak/wait-for-postgres` init container | `sha256:7cd118b8061fa4e7b4e90a16da14b4761da0977f9a2ced983b266dad59410e93` |
+| `keycloak/wait-for-postgres` init container | `sha256:5b625063bf2639ad960a26458a6741e9b93c48a081b41bf18ce7014676f4bd88` |
 
 ## Other versioned and shared components
 
 | Component | Live state / version | Change impact |
 | --- | --- | --- |
-| Gateway API CRDs | `Gateway` and `HTTPRoute` serve `v1` and `v1beta1`; `TCPRoute` serves `v1alpha2`. | Envoy Gateway, all HTTP routes, and the undeployed Postfix TCPRoute. |
+| Gateway API CRDs | v1.6.1, experimental channel. `Gateway` and `HTTPRoute` serve `v1` and `v1beta1`; `TCPRoute` serves `v1` and `v1alpha2`. Managed outside the `eg` release since this upgrade (`gateway-crds-helm` rendered and applied with `kubectl`). | Envoy Gateway, all HTTP routes, and the undeployed Postfix TCPRoute. |
 | cert-manager CRDs and issuers | `Certificate` and `ClusterIssuer` serve `v1`; `cert-issuer-prod` and `cert-issuer-stage` are installed. | Wildcard certificate renewal and public HTTPS Gateway. |
 | Shared Gateways | `infrastructure/johnkoepp-com-gateway` listens on 80, 443, and 25; `koeppster-lan-gateway` listens on 80. | Public HTTP/HTTPS, SMTP listener, and LAN HTTP routing. No TCPRoute is currently installed. |
 | NFS CSI StorageClasses | `kube-nfs` → `192.168.1.240:/srv/ha/kube-lv`; `kube-postgres` → `192.168.1.240:/srv/ha/kube-postgres`; `kube-grafana` → `192.168.1.240:/srv/ha/kube-grafana`. All use `nfs.csi.k8s.io` (chart 4.11.0). | Persistent app data and NFS maintenance. Existing PVs retain their provision-time endpoints, so inspect PVs and the NFS HA runbook before storage changes. |

@@ -1,5 +1,7 @@
 # MicroK8s 1.36 upgrade compatibility review
 
+> **Status:** historical (2026-11-07). The cluster was upgraded to 1.37.4 on 2026-12-22, so these findings no longer describe the live stack.
+
 Review date: **2026-11-07**.
 
 **Recommendation: hold off on upgrading this stack as-is.** MicroK8s 1.36 is a reasonable target, but the supporting components and recovery plan need preparation first. The biggest risks are gateway/certificate compatibility, the container runtime transition, and service interruptions during node maintenance.

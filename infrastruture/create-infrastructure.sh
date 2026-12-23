@@ -60,7 +60,19 @@ microk8s enable kwasm
 #
 # Install Envoy for Gateway API support
 #
-microk8s helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.5.0 -n envoy-gateway-system --create-namespace
+eg_version=v1.10.1
+# Gateway API (experimental channel) and Envoy Gateway CRDs
+(set -o pipefail
+ microk8s helm3 template eg oci://docker.io/envoyproxy/gateway-crds-helm \
+   --version "$eg_version" \
+   --set crds.gatewayAPI.enabled=true \
+   --set crds.gatewayAPI.channel=experimental \
+   --set crds.envoyGateway.enabled=true \
+ | microk8s kubectl apply --server-side -f -) || exit $?
+# Controller only; CRDs were applied above
+microk8s helm3 install eg oci://docker.io/envoyproxy/gateway-helm \
+  --version "$eg_version" -n envoy-gateway-system --create-namespace \
+  --skip-crds --set crds.enabled=false || exit $?
 microk8s kubectl wait --timeout=5m -n envoy-gateway-system deployment/envoy-gateway --for=condition=Available
 #
 # Install the CSI Driver so we can use NFS Storage

@@ -33,7 +33,7 @@ export aws_default_region=<default region>
 export aws_access_key_id=<aws access key id to use - DON'T USE ROOT KEY!!!>
 export aws_secret_access_key=<aws secret key assosciated with the above key id>
 export aws_hosted_zone_id=<aws route53 zone ID that will be used by cert-manager>
-export ecrtoken_issuer_schedule="0 */8 * * *"
+export ecrtoken_issuer_schedule="0 */4 * * *"
 export cert_issuer_mode=<prod | stage>
 export nfs_server_ip=<ip address of NFS Server by storage NFS CNI Storage>
 ```

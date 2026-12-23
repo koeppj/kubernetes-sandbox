@@ -1,5 +1,7 @@
 # Keycloak upgrade plan
 
+> **Status:** the live deployment runs Keycloak 26.8.2 with `-XX:-UseBASE64Intrinsics` (checked 2026-12-23). The text below is the pre-upgrade plan; this note does not confirm that each of its tests was run.
+
 Reviewed 2026-11-21. This is a demo and development deployment; the directory name `keyclock` is intentional.
 
 ## Target and Java exposure
