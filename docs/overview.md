@@ -40,7 +40,6 @@ The public Gateway uses a wildcard TLS certificate issued by cert-manager. Publi
 | `meshcentral` | MeshCentral Deployment with file-based configuration Secret and NFS PVC. | `mesh.johnkoepp.com`; `meshcentral/scripts/deploy.sh` |
 | `ntfy` | ntfy StatefulSet with cache/users NFS PVCs. | `ntfy.johnkoepp.com`; `ntfy/scripts/deploy.sh` |
 | `default` | Running httpbin and observer example Deployments; Box webhook proxy route and Service. | Public/LAN example endpoints; `default/` and `test/` manifests |
-| `afrba` | Two ECR-backed demo Deployments. | `rrdemo.johnkoepp.com`, `rrembed.johnkoepp.com`; maintained outside this repository |
 
 Shared infrastructure also runs cert-manager, Envoy Gateway with one proxy Deployment per Gateway, AWS DNS and ECR automation, k8s-gateway, NFS CSI, MetalLB, CoreDNS, metrics-server, registry, Calico, hostpath provisioner, and KWasm. See the inventory for every controller, image, chart and observed version.
 

@@ -1,6 +1,6 @@
 # MeshCentral upgrade plan
 
-> **Status:** the live deployment runs MeshCentral 1.3.1-slim (checked 2026-12-23). The text below is the pre-upgrade plan; this note does not confirm that each of its tests was run.
+> **Status (2026-12-25):** the live deployment runs MeshCentral 1.3.3-slim with Node.js v24.22.1. The rollout preserved the existing PVC. From inside the cluster, the HTTPS route returned 200 and the HTTP route redirected to HTTPS. The historical plan below also calls for interactive Keycloak and agent checks, which are pending.
 
 Reviewed 2026-11-21. This is a demo and development deployment.
 

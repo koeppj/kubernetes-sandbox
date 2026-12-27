@@ -87,7 +87,7 @@ MESH_HOSTNAME=mesh.johnkoepp.com
 MESH_STORAGE_CLASS=kube-nfs
 MESH_STORAGE_SIZE=5Gi
 MESH_SERVICE_PORT=4430
-MESH_IMAGE=ghcr.io/ylianst/meshcentral:latest-slim
+MESH_IMAGE=ghcr.io/ylianst/meshcentral:1.3.3-slim@sha256:a986e724f020597c60b4992c423bd344834b27548513f5892ff3ff7ebec9206c
 ```
 
 Do not put the Keycloak client secret in `.env` if the deployment uses the full `secrets/config.json` file. In that model, the OIDC secret lives only inside the uncommitted full JSON config.

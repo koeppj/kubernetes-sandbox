@@ -1,6 +1,6 @@
 # Component inventory
 
-Live snapshot: **2026-12-23 UTC**, read from `microk8s kubectl` and `microk8s helm3` on the four-node cluster. This is an observed-state baseline for update impact assessments; rerun the commands below before changing versions. Desired state in manifests can differ from live state. No credentials or Secret values are included.
+Live snapshot: **2026-12-25 UTC**, read from `microk8s kubectl` and `microk8s helm3` on the four-node cluster. This is an observed-state baseline for update impact assessments; rerun the commands below before changing versions. Desired state in manifests can differ from live state. No credentials or Secret values are included.
 
 ## Platform and Helm releases
 
@@ -23,8 +23,6 @@ Every currently present Deployment, StatefulSet, DaemonSet, and CronJob is liste
 
 | Namespace | Kind / name | Desired / ready | Declared container image(s) | Update owner |
 | --- | --- | ---: | --- | --- |
-| `afrba` | Deployment `afrba-demo` | 1 / 1 | `afrba-demo: ECR/rrdemo-custom:latest` | `External to this repository` |
-| `afrba` | Deployment `rrembed` | 1 / 1 | `rrembed: ECR/rrdemo-embed:latest` | `External to this repository` |
 | `box` | Deployment `box-redaction` | 1 / 1 | `box-redaction: ECR/boxredact:latest` | `box/scripts/deploy-redact.sh` |
 | `cert-manager` | Deployment `cert-manager` | 1 / 1 | `cert-manager-controller: quay.io/jetstack/cert-manager-controller:v1.22.0` | `MicroK8s cert-manager addon / Helm cert-manager` |
 | `cert-manager` | Deployment `cert-manager-cainjector` | 1 / 1 | `cert-manager-cainjector: quay.io/jetstack/cert-manager-cainjector:v1.22.0` | `MicroK8s cert-manager addon / Helm cert-manager` |
@@ -52,7 +50,7 @@ Every currently present Deployment, StatefulSet, DaemonSet, and CronJob is liste
 | `kube-system` | Deployment `hostpath-provisioner` | 1 / 1 | `hostpath-provisioner: cdkbot/hostpath-provisioner:1.5.0` | `MicroK8s hostpath-storage addon` |
 | `kube-system` | Deployment `metrics-server` | 1 / 1 | `metrics-server: registry.k8s.io/metrics-server/metrics-server:v0.7.2` | `MicroK8s metrics-server addon` |
 | `kwasm-system` | Deployment `kwasm-operator` | 1 / 1 | `kwasm-operator: ghcr.io/kwasm/kwasm-operator:kwasm-operator-0.2.2` | `MicroK8s kwasm addon / Helm kwasm-operator` |
-| `meshcentral` | Deployment `meshcentral` | 1 / 1 | `meshcentral: ghcr.io/ylianst/meshcentral:1.3.1-slim` | `meshcentral/scripts/deploy.sh` |
+| `meshcentral` | Deployment `meshcentral` | 1 / 1 | `meshcentral: ghcr.io/ylianst/meshcentral:1.3.3-slim@sha256:a986e724f020597c60b4992c423bd344834b27548513f5892ff3ff7ebec9206c` | `meshcentral/scripts/deploy.sh` |
 | `metallb-system` | DaemonSet `speaker` | 4 / 4 | `speaker: quay.io/metallb/speaker:v0.14.9` | `MicroK8s metallb addon` |
 | `metallb-system` | Deployment `controller` | 1 / 1 | `controller: quay.io/metallb/controller:v0.14.9` | `MicroK8s metallb addon` |
 | `n8n` | Deployment `box-mcp-server` | 1 / 1 | `box-mcp-server: ECR/mcp-server-box@sha256:53ca80058fe7a255753a31e8dd754115c6c5d9465f1f24bdab386ed0a0eba6d1` | `n8n/scripts/deploy-n8n.sh` |
@@ -67,8 +65,6 @@ Mutable image tags (`latest`) are not reliable version identifiers. At snapshot 
 
 | Workload | Running image digest |
 | --- | --- |
-| `afrba/afrba-demo` | `sha256:70f721a69c6db1815d6fdd3fbe0af8bec8792114247468e0c21a276f6cdcdcf4` |
-| `afrba/rrembed` | `sha256:1474e269e9103311be357bfc922084e04c9843b25d3af88879cb835fb62f6490` |
 | `box/box-redaction` | `sha256:2bc02ea74530a0253cdf591fbda1cb3015f009fa8ab6020a02ee94b3b9edd86e` |
 | `default/httpbin` | `sha256:599fe5e5073102dbb0ee3dbb65f049dab44fa9fc251f6835c9990f8fb196a72b` |
 | `keycloak/wait-for-postgres` init container | `sha256:5b625063bf2639ad960a26458a6741e9b93c48a081b41bf18ce7014676f4bd88` |
@@ -86,9 +82,9 @@ Mutable image tags (`latest`) are not reliable version identifiers. At snapshot 
 
 ## Deployed routes and repository-only stacks
 
-The shared Gateways carry public routes for `rrdemo`, `rrembed`, `boxredact`, `localapp`, `mcpemo`/`mcp`, `boxhook`, `httpbin`, `observer`, `grafana`, `idp`, `mesh`, `orchestration`, and `ntfy` under `johnkoepp.com`. LAN routes exist for Grafana, Loki, and httpbin under `k8s.koeppster.lan`. The `boxmcp` namespace has a Service and routes but no workload controller or Service endpoints, even though both HTTPRoutes report accepted references. Its HTTPS and redirect routes currently name different hosts (`mcpemo` and `mcp`).
+The shared Gateways carry public routes for `boxredact`, `localapp`, `mcpemo`/`mcp`, `boxhook`, `httpbin`, `observer`, `grafana`, `idp`, `mesh`, `orchestration`, and `ntfy` under `johnkoepp.com`. LAN routes exist for Grafana, Loki, and httpbin under `k8s.koeppster.lan`. The `boxmcp` namespace has a Service and routes but no workload controller or Service endpoints, even though both HTTPRoutes report accepted references. Its HTTPS and redirect routes currently name different hosts (`mcpemo` and `mcp`).
 
-Repository manifests exist for Jenkins, Box portal, Box quarantine, and Postfix, but **none has a live workload controller** in this snapshot. The `postfix` namespace and Gateway SMTP listener exist without a Postfix Deployment or TCPRoute. The `jenkins` namespace is absent. The `box` namespace currently runs only redaction; its `localapp` route proxies an external endpoint. `afrba` workloads and `boxmcp` resources have no owner in this repository. Treat these as separate change owners during impact assessment.
+Repository manifests exist for Jenkins, Box portal, Box quarantine, and Postfix, but **none has a live workload controller** in this snapshot. The `postfix` namespace and Gateway SMTP listener exist without a Postfix Deployment or TCPRoute. The `jenkins` namespace is absent. The `box` namespace currently runs only redaction; its `localapp` route proxies an external endpoint. `boxmcp` resources have no owner in this repository. The `afrba` demo namespace was decommissioned on 2026-12-27. Treat these as separate change owners during impact assessment.
 
 ## Refresh commands
 
